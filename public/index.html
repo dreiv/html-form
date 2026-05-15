@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forms</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #222222;
+        --accent: #bc4a00;
+        --gray: #575757;
+        --bg-alt: #f2f2f2;
+        --border: #dcdcdc;
+        --font-main: system-ui, -apple-system, sans-serif;
+        color-scheme: light dark;
+      }
+
+     @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --text: #eeeeee;
+      --accent: #ff9d0a;
+      --gray: #b0b0b0;
+      --bg-alt: #1e1e1e;
+      --border: #383838;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-main);
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  header h1 {
+    margin: 0;
+    color: var(--accent);
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+  }
+
+  @media (min-width: 750px) {
+    main {
+      flex-direction: row;
+    }
+    .content {
+      flex: 2;
+    }
+    aside {
+      flex: 1;
+    }
+  }
+
+  aside {
+    background: var(--bg-alt);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--accent);
+    position: sticky;
+    top: 1rem;
+  height: min-content;
+  }
+
+  aside h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+
+  aside img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 1rem;
+  }
+
+  .form-section {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .form-section h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+
+  fieldset {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+
+  legend {
+    font-weight: bold;
+    padding: 0 0.5rem;
+  }
+
+  .separator {
+    margin-bottom: 1rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    margin-right: 0.5rem;
+  }
+
+  button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  button:hover {
+    filter: brightness(1.2);
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--gray);
+    text-align: center;
+  }
+
+  abbr {
+    text-decoration-color: var(--accent);
+    cursor: help;
+  }
+</style>
+  <body>
+    <header>
+      <h1>Form</h1>
+      <nav>
+        <ul>
+          <li><a href="#">Get started</a></li>
+          <li><a href="#">Examples</a></li>
+          <li><a href="#">Forum</a></li>
+        </ul>
+      </nav>
+    </header>
+
+   <main>
+  <article class="content">
+    <h2>We want your feedback!</h2>
+    <p>
+      We're very excited that you visited the
+      <a href="#">little house in the woods</a>, and we want to hear what
+      you thought of it! Please fill in the below sections. You don't need
+      to provide your name or contact details, but if you do, we'll enter
+      you into a <a href="#">prize draw</a> where you'll have a chance to
+      win prizes.
+    </p>
+
+    <form>
+      <div class="form-section">
+        <h2>Facilities</h2>
+
+        <fieldset>
+          <legend>Was the porridge</legend>
+
+          <input
+            type="radio"
+            id="porridge-1"
+            name="porridge"
+            value="hot"
+            checked
+          />
+          <label for="porridge-1" style="display: inline">Too hot?</label>
+
+          <br />
+          <input
+            type="radio"
+            id="porridge-2"
+            name="porridge"
+            value="cold"
+          />
+          <label for="porridge-2" style="display: inline">Too cold?</label>
+
+          <br />
+          <input
+            type="radio"
+            id="porridge-3"
+            name="porridge"
+            value="right"
+          />
+          <label for="porridge-3" style="display: inline"
+            >Just right?</label
+          >
+        </fieldset>
+
+        <fieldset>
+          <legend>Were the beds</legend>
+
+          <input type="radio" id="beds-1" name="beds" value="hard" checked />
+          <label for="beds-1" style="display: inline">Too hard?</label>
+
+          <br />
+          <input type="radio" id="beds-2" name="beds" value="soft" />
+          <label for="beds-2" style="display: inline">Too soft?</label>
+
+          <br />
+          <input type="radio" id="beds-3" name="beds" value="right" />
+          <label for="beds-3" style="display: inline">Just right?</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Describe the chairs (select all you agree with)</legend>
+
+          <input type="checkbox" id="comfy" name="comfy" />
+          <label for="comfy" style="display: inline">Comfy</label>
+
+          <br />
+          <input type="checkbox" id="luxurious" name="luxurious" />
+          <label for="luxurious" style="display: inline">Luxurious</label>
+
+          <br />
+          <input type="checkbox" id="hi-tech" name="hi-tech" />
+          <label for="hi-tech" style="display: inline">Hi-tech</label>
+
+          <br />
+          <input type="checkbox" id="pretty" name="pretty" />
+          <label for="pretty" style="display: inline">Pretty</label>
+
+          <br />
+          <input type="checkbox" id="majestic" name="majestic" />
+          <label for="majestic" style="display: inline">Majestic</label>
+        </fieldset>
+      </div>
+
+      <div class="form-section">
+        <h2>About your hosts</h2>
+
+        <div class="separator">
+          <label for="favorite">Who's your favorite bear?</label>
+          <select name="favorite" id="favorite">
+            <option value="papa">Papa bear</option>
+            <option value="mama">Mama bear</option>
+            <option value="junior">Junior</option>
+            <option value="dozer">Dozer</option>
+          </select>
+        </div>
+
+        <div class="separator">
+          <label for="greeting">Which greeting did you prefer?</label>
+          <select name="greeting" id="greeting">
+            <option value="wave">Wave</option>
+            <option value="friendly">Friendly greeting</option>
+            <option value="growl">Growl</option>
+            <option value="claw">Claw marks in the door</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Any other feedback?</h2>
+        <label for="comments">Give us your comments</label>
+        <textarea id="comments" name="comments"></textarea>
+      </div>
+
+      <div class="form-section">
+        <h2>Your details</h2>
+
+        <div class="separator">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" />
+        </div>
+
+        <div class="separator">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" />
+        </div>
+
+        <div class="separator">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+      </div>
+
+      <div class="form-section">
+        <button type="submit">Submit Feedback</button>
+      </div>
+    </form>
+  </article>
+
+  <aside>
+    <h2>Visit Details</h2>
+    <p>Thank you for helping us improve the Woodland experience.</p>
+    <p style="margin-top: 1rem; font-size: 0.85rem">
+      Keep your eyes peeled for Papa, Mama, and Junior during your next
+      stay!
+    </p>
+  </aside>
+</main>
+
+<footer>
+  <p>
+   © 2026 Woodland • Curated Experiences
+  </p>
+</footer>
+  </body>
+</html>
